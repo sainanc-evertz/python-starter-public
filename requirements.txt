@@ -1,0 +1,4 @@
+# requirements.txt
+# Add external libraries here for step_08_external_libraries and beyond
+requests
+numpy
