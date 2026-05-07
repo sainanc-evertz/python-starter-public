@@ -37,7 +37,8 @@ jobs:
         env:
           TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: |
-          git remote add public "https://Sainan10:${TOKEN}@github.com/Sainan10/python-starter-public.git"
+          git remote add public "https://Sainan10:$TOKEN@github.com/Sainan10/python-starter-public.git"
+          git remote -v
 
       - name: Push to downstream (force)
         if: github.event.inputs.force_push == 'true'
