@@ -299,7 +299,7 @@ A: No! Focus on understanding concepts. References and documentation are always 
 A: Read the error message carefully, check the README again, look at example.py, search Stack Overflow.
 
 **Q: Can I use an IDE?**
-A: Absolutely! VS Code, PyCharm, or any Python IDE works great with this course.
+A: Absolutely! VS Code, PyCharm, or any Python IDE works great with this course. Just make sure to run examples and exercises in the terminal to get used to command-line Python. Or if you would like it in a notebook, you can go to Sainan10/python-starter-jupyter for Jupyter notebook versions of the same content.
 
 **Q: After this course, what next?**
 A: Build projects! Try web development (Flask/Django), data science, automation, etc.
