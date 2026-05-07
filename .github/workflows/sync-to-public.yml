@@ -1,0 +1,54 @@
+# Sync to downstream public repository
+# This workflow pushes changes to Sainan10/python-starter-public whenever
+# the main branch is updated in this repository.
+#
+# Setup:
+# 1. Create a Personal Access Token (PAT) with repo scope in your GitHub account
+# 2. Add it as a repository secret named SYNC_TOKEN in this repo's settings
+# 3. The workflow will automatically sync on every push to main
+#
+name: Sync to Public Repo
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      force_push:
+        description: 'Force push to override remote history'
+        required: false
+        default: 'false'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Add downstream remote
+        run: |
+          git remote add public https://x-access-token:${{ secrets.SYNC_TOKEN }}@github.com/Sainan10/python-starter-public.git
+
+      - name: Fetch downstream
+        run: git fetch public main || echo "Remote branch may not exist yet"
+
+      - name: Force push to downstream (if requested)
+        if: github.event.inputs.force_push == 'true'
+        run: |
+          git push -f public main
+
+      - name: Push to downstream
+        if: github.event.inputs.force_push != 'true'
+        run: |
+          git push public main
+
+      - name: Sync complete
+        run: echo "✅ Successfully synced to Sainan10/python-starter-public"
