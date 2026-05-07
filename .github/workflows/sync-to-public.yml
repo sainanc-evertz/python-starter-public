@@ -30,25 +30,25 @@ jobs:
 
       - name: Configure git
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "Sainan10"
+          git config --global user.email "bot@example.com"
 
-      - name: Add downstream remote
-        run: |
-          git remote add public https://${{ secrets.SYNC_TOKEN }}@github.com/Sainan10/python-starter-public.git
-
-      - name: Fetch downstream
-        run: git fetch public main || echo "Remote branch may not exist yet"
-
-      - name: Force push to downstream (if requested)
+      - name: Push to downstream (force)
         if: github.event.inputs.force_push == 'true'
-        run: |
-          git push -f public main
+        uses: ad-m/github-push-action@master
+        with:
+          github_token: ${{ secrets.SYNC_TOKEN }}
+          repository: Sainan10/python-starter-public
+          force: true
+          branch: main
 
       - name: Push to downstream
         if: github.event.inputs.force_push != 'true'
-        run: |
-          git push public main
+        uses: ad-m/github-push-action@master
+        with:
+          github_token: ${{ secrets.SYNC_TOKEN }}
+          repository: Sainan10/python-starter-public
+          branch: main
 
       - name: Sync complete
         run: echo "✅ Successfully synced to Sainan10/python-starter-public"
