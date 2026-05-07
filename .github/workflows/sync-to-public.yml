@@ -22,6 +22,8 @@ on:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout current repository
         uses: actions/checkout@v4
@@ -30,23 +32,19 @@ jobs:
 
       - name: Configure git
         run: |
-          git config --global user.name "Sainan10"
-          git config --global user.email "Sainan10@users.noreply.github.com"
-
-      - name: Add downstream remote with token
-        env:
-          TOKEN: ${{ secrets.SYNC_TOKEN }}
-        run: |
-          git remote add public "https://Sainan10:$TOKEN@github.com/Sainan10/python-starter-public.git"
-          git remote -v
-
-      - name: Push to downstream (force)
-        if: github.event.inputs.force_push == 'true'
-        run: git push -f public main
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Push to downstream
-        if: github.event.inputs.force_push != 'true'
-        run: git push public main
+        env:
+          GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          git remote add public "https://x-access-token:${GITHUB_TOKEN}@github.com/Sainan10/python-starter-public.git"
+          if [ "${{ github.event.inputs.force_push }}" == "true" ]; then
+            git push -f public main
+          else
+            git push public main
+          fi
 
       - name: Sync complete
         run: echo "✅ Successfully synced to Sainan10/python-starter-public"
