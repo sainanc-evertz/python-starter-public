@@ -35,7 +35,7 @@ jobs:
 
       - name: Add downstream remote
         run: |
-          git remote add public https://x-access-token:${{ secrets.SYNC_TOKEN }}@github.com/Sainan10/python-starter-public.git
+          git remote add public https://${{ secrets.SYNC_TOKEN }}@github.com/Sainan10/python-starter-public.git
 
       - name: Fetch downstream
         run: git fetch public main || echo "Remote branch may not exist yet"
