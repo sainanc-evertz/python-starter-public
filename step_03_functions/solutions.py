@@ -61,8 +61,8 @@ def celsius_to_fahrenheit(celsius):
 def fahrenheit_to_celsius(fahrenheit):
     return (fahrenheit - 32) * 5/9
 
-print(f" = {celsius_to_fahrenheit(")0)}0
-print(f" = {fahrenheit_to_celsius(")32)}32
+print(f"0°C = {celsius_to_fahrenheit(0)}°F")
+print(f"32°F = {fahrenheit_to_celsius(32)}°C")
 
 print("\n" + "=" * 50)
 print("SOLUTION 5: List Processor")
