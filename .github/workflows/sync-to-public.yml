@@ -31,24 +31,21 @@ jobs:
       - name: Configure git
         run: |
           git config --global user.name "Sainan10"
-          git config --global user.email "bot@example.com"
+          git config --global user.email "Sainan10@users.noreply.github.com"
+
+      - name: Add downstream remote with token
+        env:
+          TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          git remote add public "https://Sainan10:${TOKEN}@github.com/Sainan10/python-starter-public.git"
 
       - name: Push to downstream (force)
         if: github.event.inputs.force_push == 'true'
-        uses: ad-m/github-push-action@master
-        with:
-          github_token: ${{ secrets.SYNC_TOKEN }}
-          repository: Sainan10/python-starter-public
-          force: true
-          branch: main
+        run: git push -f public main
 
       - name: Push to downstream
         if: github.event.inputs.force_push != 'true'
-        uses: ad-m/github-push-action@master
-        with:
-          github_token: ${{ secrets.SYNC_TOKEN }}
-          repository: Sainan10/python-starter-public
-          branch: main
+        run: git push public main
 
       - name: Sync complete
         run: echo "✅ Successfully synced to Sainan10/python-starter-public"
