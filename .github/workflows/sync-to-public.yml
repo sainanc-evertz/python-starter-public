@@ -44,13 +44,20 @@ jobs:
         run: |
           git remote add public git@github.com:Sainan10/python-starter-public.git
 
+      - name: Create filtered branch for public sync
+        run: |
+          git checkout -b public-sync main
+          git filter-branch -f --prune-empty --index-filter '
+            git rm -r --cached --ignore-unmatch .github/workflows/sync-to-public.yml .github/workflows/upstream_dispatch_example.yml
+          ' -- main
+
       - name: Push to downstream (force)
         if: github.event.inputs.force_push == 'true'
-        run: git push -f public main
+        run: git push -f public public-sync:main
 
       - name: Push to downstream
         if: github.event.inputs.force_push != 'true'
-        run: git push public main
+        run: git push public public-sync:main
 
       - name: Sync complete
         run: echo "✅ Successfully synced to Sainan10/python-starter-public"
