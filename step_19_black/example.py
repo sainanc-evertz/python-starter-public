@@ -111,6 +111,7 @@ print("✓ Class formatted")
 print("\n=== EXAMPLE 7: CONDITIONAL FORMATTING ===\n")
 
 # Before Black
+x, y, z = 5, 8, 5
 if(x>0 and y<10 and z==5):print("condition met")
 elif(x<0 or y>100):print("other condition")
 else:print("default")
